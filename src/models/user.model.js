@@ -43,12 +43,11 @@ const userSchema=new mongoose.Schema({
 
 },{timestamps:true});
 //pre means before saving the user to the database, we will hash the password using bcryptjs.
-userSchema.pre('save',async function(next){
+userSchema.pre('save',async function(){
     if(!this.isModified('password')){
-        return next();
+        return;
     }
     this.password=await bcrypt.hash(this.password,10);
-    next();
 })
 userSchema.methods.isPasswordCorrect=async function(password){
     return await bcrypt.compare(password,this.password);
